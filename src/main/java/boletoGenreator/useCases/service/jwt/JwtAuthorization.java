@@ -26,7 +26,7 @@ public class JwtAuthorization {
                 .subject(String.valueOf(id))
                 .claim("id", id)
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 3600000)) // 1 hour
+                .expiration(new Date(System.currentTimeMillis() + 60000)) // 1 hour
                 .signWith(key)
                 .compact();
     }

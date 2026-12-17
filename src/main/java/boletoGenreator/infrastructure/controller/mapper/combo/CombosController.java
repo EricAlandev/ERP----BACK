@@ -6,8 +6,8 @@ import java.util.concurrent.CompletableFuture;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
-import boletoGenreator.domain.model.combos.ComboStateDTO;
 import boletoGenreator.useCases.ServiceExecute;
+import boletoGenreator.useCases.service.combos.ComboProfissionsUseCase;
 import boletoGenreator.useCases.service.combos.ComboStateUseCase;
 
 @RestController 
@@ -15,17 +15,28 @@ import boletoGenreator.useCases.service.combos.ComboStateUseCase;
 public class CombosController implements CombosResource {
 
     private final ComboStateUseCase comboStateUseCase;
+    private final ComboProfissionsUseCase comboProfissionsUseCase;
 
-    public CombosController(ComboStateUseCase comboStateUseCase){
+    public CombosController(ComboStateUseCase comboStateUseCase, ComboProfissionsUseCase comboProfissionsUseCase){
         this.comboStateUseCase = comboStateUseCase;
+        this.comboProfissionsUseCase = comboProfissionsUseCase;
     }
  
     @Override 
-    public CompletableFuture<List<ComboStateDTO>> getStates() {
+    public CompletableFuture<List<String>> getStates() {
         return ServiceExecute.execute(
             comboStateUseCase, 
             new ComboStateUseCase.InputValues(), 
             (output) -> output.getStates()
+        );
+    }
+
+    @Override 
+    public CompletableFuture<List<String>> getProfissions(String typeProfission) {
+        return ServiceExecute.execute(
+            comboProfissionsUseCase, 
+            new ComboProfissionsUseCase.InputValues(typeProfission), 
+            (output) -> output.getProfessions()
         );
     }
     

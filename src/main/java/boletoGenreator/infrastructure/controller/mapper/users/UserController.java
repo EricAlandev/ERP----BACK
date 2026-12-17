@@ -11,6 +11,8 @@ import boletoGenreator.domain.model.users.UserLimitsResponse;
 import boletoGenreator.domain.model.users.UserPageResponse;
 import boletoGenreator.domain.model.users.UserSearch;
 import boletoGenreator.useCases.ServiceExecute;
+import boletoGenreator.useCases.entity.user.EntityUser;
+import boletoGenreator.useCases.service.users.GetUsersUseCase;
 import boletoGenreator.useCases.service.users.SearchUsersUseCase;
 import boletoGenreator.useCases.service.users.UserLimitsUseCase;
 import boletoGenreator.useCases.service.users.UserPageUseCase;
@@ -22,11 +24,23 @@ public class UserController implements UserResource {
     private final SearchUsersUseCase searchUsersUseCase;
     private final UserPageUseCase userPageUseCase;
     private final UserLimitsUseCase userLimitsUseCase;
+    private final GetUsersUseCase getUsersUseCase;
 
-    public UserController(SearchUsersUseCase searchUsersUseCase, UserPageUseCase userPageUseCase, UserLimitsUseCase userLimitsUseCase){
+    public UserController(SearchUsersUseCase searchUsersUseCase, UserPageUseCase userPageUseCase, UserLimitsUseCase userLimitsUseCase,  GetUsersUseCase getUsersUseCase){
         this.searchUsersUseCase = searchUsersUseCase;
         this.userPageUseCase = userPageUseCase;
         this.userLimitsUseCase = userLimitsUseCase;
+        this.getUsersUseCase = getUsersUseCase;
+    }
+
+        
+    @Override
+    public CompletableFuture<List<EntityUser>> GetUsers(String pageNumber){
+
+        return ServiceExecute.execute(
+            getUsersUseCase, 
+            new GetUsersUseCase.InputValues(pageNumber), 
+            (output) -> output.getUsers());
     }
     
     @Override

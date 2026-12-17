@@ -1,4 +1,4 @@
-package boletoGenreator.useCases.service.pdfs;
+package boletoGenreator.useCases.helper.pdfs;
 
 import java.io.ByteArrayOutputStream;
 import java.net.URL;

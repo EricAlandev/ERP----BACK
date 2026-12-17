@@ -9,8 +9,8 @@ import com.itextpdf.layout.properties.UnitValue;
 import boletoGenreator.infrastructure.repository.user.UserRepository;
 import boletoGenreator.useCases.UseCase;
 import boletoGenreator.useCases.entity.user.EntityUser;
-import boletoGenreator.useCases.service.pdfs.ItextFunctions;
-import boletoGenreator.useCases.service.pdfs.ItextFunctions.ManagerItext;
+import boletoGenreator.useCases.helper.pdfs.ItextFunctions;
+import boletoGenreator.useCases.helper.pdfs.ItextFunctions.ManagerItext;
 import lombok.Value;
 
 public class InstallmentPdfUseCase implements UseCase<InstallmentPdfUseCase.InputValues, InstallmentPdfUseCase.OutPutValues> {

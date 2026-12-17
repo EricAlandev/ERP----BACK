@@ -18,9 +18,9 @@ import com.itextpdf.layout.properties.UnitValue;
 import boletoGenreator.domain.model.contracts.ContractData;
 import boletoGenreator.infrastructure.controller.dto.generic.ParseTime;
 import boletoGenreator.useCases.UseCase;
+import boletoGenreator.useCases.helper.pdfs.ItextFunctions;
+import boletoGenreator.useCases.helper.pdfs.ItextFunctions.ManagerItext;
 import boletoGenreator.useCases.impl.user.UserCustomRepository;
-import boletoGenreator.useCases.service.pdfs.ItextFunctions;
-import boletoGenreator.useCases.service.pdfs.ItextFunctions.ManagerItext;
 import jakarta.transaction.Transactional;
 import lombok.Value;
 

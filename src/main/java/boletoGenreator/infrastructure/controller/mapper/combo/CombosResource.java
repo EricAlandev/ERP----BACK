@@ -7,9 +7,10 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import boletoGenreator.domain.model.combos.ComboStateDTO;
-
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PostMapping;
+
 
 @RestController 
 @CrossOrigin(origins = "http://localhost:5173/")
@@ -17,5 +18,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 public interface CombosResource {
 
     @GetMapping(CombosEndpoints.STATES)
-    public CompletableFuture<List<ComboStateDTO>> getStates();
+    public CompletableFuture<List<String>> getStates();
+
+    @PostMapping(CombosEndpoints.PROFESSIONS)
+    public CompletableFuture<List<String>> getProfissions(@RequestBody String typeUser);
 }

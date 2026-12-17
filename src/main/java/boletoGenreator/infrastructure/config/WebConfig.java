@@ -20,7 +20,9 @@ public class WebConfig implements WebMvcConfigurer {
         
         registry.addInterceptor(authInterceptor)
                 .addPathPatterns(
-                    "/contract/**"
+                    "/users/**",
+                    "/contract/**",
+                    "/permissions/**"   
                 ); 
     }
 }

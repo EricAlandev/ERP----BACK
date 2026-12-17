@@ -35,8 +35,10 @@ public class AuthInterceptor implements HandlerInterceptor {
         boolean isValid = authentication.Authorization(token);
 
         if (!isValid) {
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("Authentication failed: Invalid token");
+           response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write("{\"message\": \"Authentication failed: Invalid token\"}");
             return false; 
         }
 

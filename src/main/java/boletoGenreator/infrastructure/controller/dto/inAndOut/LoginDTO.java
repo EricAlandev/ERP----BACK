@@ -1,5 +1,7 @@
 package boletoGenreator.infrastructure.controller.dto.inAndOut;
 
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import lombok.AllArgsConstructor;
@@ -18,4 +20,5 @@ public class LoginDTO {
     
     private String email;
     private String token;
+    private List<String> permissions;
 }

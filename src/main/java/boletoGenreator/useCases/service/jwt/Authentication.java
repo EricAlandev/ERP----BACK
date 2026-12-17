@@ -15,13 +15,13 @@ public class Authentication{
 
     public boolean Authorization(String token){
 
-        Claims isAuthorizade = jwtAuthorization.isTokenValid(token);
-
-        if(isAuthorizade != null){
-            return true;
+        try {
+            Claims isAuthorizade = jwtAuthorization.isTokenValid(token);
+            return isAuthorizade != null;
+            
+        } catch (Exception e) {
+            return false;
         }
-
-        return false;
     }
 
     

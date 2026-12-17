@@ -43,7 +43,6 @@ public class UserLimitsResponse {
             .paymentSituation(dto.getPaymentSituation())
             .gender(vanillaUser.getGender())
             .cic(vanillaUser.getCic())
-            .typeUser(vanillaUser.getTypeUser())
             .build()
         )
         .build();

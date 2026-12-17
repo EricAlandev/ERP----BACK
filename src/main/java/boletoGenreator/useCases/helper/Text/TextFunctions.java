@@ -1,4 +1,4 @@
-package boletoGenreator.useCases.service.Text;
+package boletoGenreator.useCases.helper.Text;
 
 public class TextFunctions {
     

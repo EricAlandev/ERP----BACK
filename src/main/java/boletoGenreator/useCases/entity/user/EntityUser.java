@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import boletoGenreator.useCases.entity.contracts.EntityContracts;
+import boletoGenreator.useCases.entity.permissions.EntityUserRoles;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -35,22 +36,22 @@ public class EntityUser {
     @Column()
     private LocalDateTime birthday;
 
-    @Column(length = 500)
-    private String token;
-
-    @Column(length = 1)
-    private String gender;
-
     //P - person
     //C - company
     @Column(length = 1, name="type_user")
     private String typeUser;
+
+    @Column(length = 1)
+    private String gender;
 
     @Column(length = 14, name="nr_cic")
     private String cic;
 
     @Column(name = "creation_date")
     private LocalDateTime creationDate;
+    
+    @Column(name = "active")
+    private String active;
 
     @OneToMany(mappedBy = "userByIntegrity", cascade = CascadeType.ALL)
     private List<EntityUserIntegrity> integrity;
@@ -66,4 +67,10 @@ public class EntityUser {
 
     @OneToOne(mappedBy = "userByProfession", cascade = CascadeType.ALL)
     private EntityUserProfession profession;
+
+    @OneToMany(mappedBy = "usersRoles", cascade = CascadeType.ALL)
+    private List<EntityUserRoles> roles;
+
+    @OneToOne(mappedBy = "userRefreshToken", cascade = CascadeType.ALL)
+    private EntityUserRefreshToken refreshToken;
 }

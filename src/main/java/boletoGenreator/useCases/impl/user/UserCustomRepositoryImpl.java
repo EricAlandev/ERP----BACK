@@ -1,6 +1,5 @@
 package boletoGenreator.useCases.impl.user;
 
-import java.lang.reflect.Type;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -8,13 +7,9 @@ import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.reflect.TypeToken;
-
 import boletoGenreator.domain.model.contracts.ContractData;
 import boletoGenreator.domain.model.users.UserSearch;
+import boletoGenreator.useCases.helper.gson.GsonFunctions;
 import ch.qos.logback.core.util.StringUtil;
 
 public class UserCustomRepositoryImpl implements UserCustomRepository {
@@ -101,7 +96,7 @@ public class UserCustomRepositoryImpl implements UserCustomRepository {
             .idContract(rs.getLong("id_contract"))
             .typeContract(rs.getString("typeContract"))
             .datecontract(rs.getObject("expirationdate", Timestamp.class))
-            .bankBillets(organizeBankBillet(rs.getString("bankBillets"), ContractData.BankBillet.class))
+            .bankBillets(GsonFunctions.organizeBankBillet(rs.getString("bankBillets"), ContractData.BankBillet.class))
             .build(), 
             params.toArray()
         );
@@ -127,27 +122,4 @@ public class UserCustomRepositoryImpl implements UserCustomRepository {
             params.toArray()
          );
     }
-
-
-    public <T> List<T> organizeBankBillet(String array, Class<T> objectType){
-
-        if(array == null || array.isEmpty() || "[null]".equals(array)){
-            return null;
-        }
-
-        Gson objectMapper = new GsonBuilder()
-        .registerTypeAdapter( LocalDateTime.class, (JsonDeserializer<LocalDateTime>)
-            (json, type, context) -> LocalDateTime.parse(json.getAsString()))
-        .create();
-
-        try {
-            Type listType = TypeToken.getParameterized(List.class, objectType).getType();
-
-            return objectMapper.fromJson(array, listType);
-            
-        } catch (Exception e) {
-            throw new RuntimeException("Fail to pick the bank Billets of the contract;");
-        }
-    } 
-
 }

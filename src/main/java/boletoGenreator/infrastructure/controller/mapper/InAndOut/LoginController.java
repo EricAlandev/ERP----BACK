@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import boletoGenreator.domain.model.InAndOut.LoginData;
 import boletoGenreator.domain.model.InAndOut.LoginResponse;
-import boletoGenreator.infrastructure.controller.dto.inAndOut.LoginDTO;
 import boletoGenreator.useCases.ServiceExecute;
 import boletoGenreator.useCases.service.inAndOut.LoginUseCase;
 
@@ -22,11 +21,11 @@ public class LoginController implements LoginResource {
     }
 
     @Override
-    public CompletableFuture<LoginDTO> login(LoginData data){
+    public CompletableFuture<LoginResponse> login(LoginData data){
         return ServiceExecute.execute(
             loginUseCase, 
             new LoginUseCase.InputValues(data), 
-            (out) -> LoginResponse.from(out.getUser())
+            (out) -> LoginResponse.from(out.getUser(), out.getToken(), out.getRefreshToken(), out.getPermissions())
         );
     }
 }

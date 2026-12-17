@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import boletoGenreator.domain.model.InAndOut.LoginData;
-import boletoGenreator.infrastructure.controller.dto.inAndOut.LoginDTO;
+import boletoGenreator.domain.model.InAndOut.LoginResponse;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173/")
@@ -17,5 +17,5 @@ import boletoGenreator.infrastructure.controller.dto.inAndOut.LoginDTO;
 public interface LoginResource {
         
     @PostMapping
-    public CompletableFuture<LoginDTO> login( @RequestBody LoginData data);
+    public CompletableFuture<LoginResponse> login( @RequestBody LoginData data);
 }

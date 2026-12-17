@@ -29,6 +29,9 @@ public class EntityUserProfession {
     @Column(name = "salary")
     private BigDecimal salary;
 
+    @Column(name="job_description")
+    private String jobDescription;
+
     @OneToOne 
     @JoinColumn(name = "user_id")
     private EntityUser userByProfession;
